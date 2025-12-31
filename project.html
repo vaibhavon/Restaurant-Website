@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MiniProject</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Amatic+SC"> 
+<link rel="icon" type="image/png" href="favicon-16x16.png">
+<style>
+body, html {height: 100%}
+body,h1,h2,h3,h4,h5,h6 {font-family: "Amatic SC", sans-serif}
+.menu {display: none}
+.bgimg {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image: url("./web.jpeg");
+  min-height: 90%;
+  border-width: 10px;
+  border-color: white;
+}
+</style>
+</head>
+<body>
+ 
+
+<!-- Navbar (sit on top) -->
+<div class="w3-top w3-hide-small">
+  <div class="w3-bar w3-xlarge w3-black w3-opacity w3-hover-opacity-off" id="myNavbar">
+    <a href="#" class="w3-bar-item w3-button">HOME</a>
+    <a href="#menu" class="w3-bar-item w3-button">MENU</a>
+    <a href="#about" class="w3-bar-item w3-button">ABOUT</a>
+    <a href="#myMap" class="w3-bar-item w3-button">CONTACT</a>
+  </div>
+</div>
+  
+<!-- Header with image -->
+<header class="bgimg w3-display-container w3-grayscale-min" id="home">
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script><br>
+  <div class="w3-display-bottomleft w3-padding">
+    <span class="w3-tag w3-xlarge">Open from 10am to 12pm</span>
+  </div>
+  <div class="w3-display-middle w3-center">
+    <h1 class="w3-text-white w3-hide-small" style="font-size:120px">Welcome to <br><span class="multiple-text"></span></h1>
+    <p><a href="#menu" class="w3-button w3-xxlarge w3-black">Let me see the menu</a></p>
+
+    <script>
+      const typed = new Typed('.multiple-text',{
+          strings: ['Maharashtrian Food'],
+          typeSpeed: 100,
+          backSpeed: 500,
+          backDelay: 200,
+          loop: true
+      });
+          </script>
+  </div>
+</header>
+
+<!-- Menu Container -->
+<div class="w3-container w3-black w3-padding-64 w3-xxlarge" id="menu">
+  <div class="w3-content">
+  
+    <h1 class="w3-center w3-jumbo" style="margin-bottom:64px">THE MENU</h1>
+    <div class="w3-row w3-center w3-border w3-border-dark-grey">
+      <a href="javascript:void(1)" onclick="openMenu(event, 'Starter');" id="myLink">
+        <div class="w3-col s4 tablink w3-padding-large w3-hover-red">Starter</div>
+      </a>
+      <a href="javascript:void(1)" onclick="openMenu(event, 'Main Course');">
+        <div class="w3-col s4 tablink w3-padding-large w3-hover-red">Main Course</div>
+      </a>
+      <a href="javascript:void(1)" onclick="openMenu(event, 'Deserts');">
+        <div class="w3-col s4 tablink w3-padding-large w3-hover-red">Deserts</div>
+      </a>
+    </div>
+
+     <!------------------------- Main Course---------------------------->
+
+     <script>
+      var roti=0
+      var Dal=0
+      var veg=0
+      var Nonveg=0
+      var Rice=0
+      var Biryani=0
+
+      function handle1add(val){
+        switch(val){
+          case "roti":  roti++;
+        document.getElementById("roti").value=roti;
+        break;
+
+        case "Dal": Dal++;
+        document.getElementById("Dal").value=Dal;
+        break;
+
+        case "veg":veg++;
+        document.getElementById("veg").value=veg;
+        break;
+
+        case "Nonveg": Nonveg++;
+        document.getElementById("Nonveg").value=Nonveg;
+        break;
+
+        case "Rice": Rice++;
+        document.getElementById("Rice").value=Rice;
+        break;
+
+        case "Biryani": Biryani++;
+        document.getElementById("Biryani").value=Biryani;
+        break;
+        }
+      }
+
+      function handle1sub(val){
+    switch(val){
+
+    case "roti":  if(roti>0){
+      roti--;
+    document.getElementById("roti").value=roti;
+    }
+    break;
+    
+    case "Dal":  if(Dal>0){
+      Dal--;
+    document.getElementById("Dal").value=Dal; 
+    }
+    break;
+
+    case "veg":  if(veg>0){
+      veg--;
+    document.getElementById("veg").value=veg; 
+    }
+    break;
+
+    case "Nonveg":  if(Nonveg>0){
+      Nonveg--;
+    document.getElementById("Nonveg").value=Nonveg; 
+    }
+    break;
+
+    case "Rice":  if(Rice>0){
+      Rice--;
+    document.getElementById("Rice").value=Rice; 
+    }
+    break;
+
+    case "Biryani":  if(Biryani>0){
+      Biryani--;
+    document.getElementById("Biryani").value=Biryani; 
+    }
+    break;
+
+     }
+    }
+      </script>
+
+
+    <div id="Main Course" class="w3-container menu w3-padding-32 w3-white">
+      <h1><b>Roti</b> <span class="w3-tag w3-red w3-round">Hot!</span><span class="w3-right w3-tag w3-dark-grey w3-round">Rs 20</span></h1>
+      <input type="radio" name="test" id="">
+    <label for="dish1"> Plain Roti </label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish1">Tandori Roti </label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish2">Naan  </label>
+  
+    <input type="radio" name="test" id="">
+    <label for="dish3">Garlic Naan</label>
+    <br>
+    <button onclick="handle1sub('roti')">-</button>
+    <input id="roti" disabled placeholder="ADD"></input>
+    <button onclick="handle1add('roti')">+</button>
+      <hr>
+      <br>
+      
+      <h1><b>Dal</b> <span class="w3-tag w3-grey w3-round">New</span><span class="w3-right w3-tag w3-dark-grey w3-round">RS 150</span></h1>
+      <input type="radio" name="test" id="">
+    <label for="dish1"> Dal taddka </label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish1">Dal Fry </label>
+      <br>
+      <button onclick="handle1sub('Dal')">-</button>
+        <input id="Dal" disabled placeholder="ADD"></input>
+        <button onclick="handle1add('Dal')">+</button>
+      <hr>
+
+      <h1><b>Veg</b> <span class="w3-right w3-tag w3-dark-grey w3-round">rs 350</span></h1>
+      <input type="radio" name="test" id="">
+    <label for="dish1"> Panner Butter Masala </label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish1"> Mix veg</label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish2">Aloo Mutter </label>
+  
+    <input type="radio" name="test" id="">
+    <label for="dish3">Panner Angara</label>
+    <br>
+      <button onclick="handle1sub('veg')">-</button>
+        <input id="veg" disabled placeholder="ADD"></input>
+        <button onclick="handle1add('veg')">+</button>
+      <hr>
+      
+      <h1><b>Non-veg</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 400</span></h1>
+      <input type="radio" name="test" id="">
+      <label for="dish1">chicken </label>
+  
+      <input type="radio" name="test" id="">
+      <label for="dish1"> Mutton</label>
+      <br>
+      <button onclick="handle1sub('Nonveg')">-</button>
+        <input id="Nonveg" disabled placeholder="ADD"></input>
+        <button onclick="handle1add('Nonveg')">+</button>
+      <hr>
+
+      <h1><b>Rice</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 200</span></h1>
+      <input type="radio" name="test" id="">
+      <label for="dish1">Plain Rice</label>
+  
+      <input type="radio" name="test" id="">
+      <label for="dish1">Jeera Rice</label>
+  
+      <input type="radio" name="test" id="">
+      <label for="dish2"> Steamed Rice</label>
+    
+      <input type="radio" name="test" id="">
+      <label for="dish3"> Pulao</label>
+      <br>
+      <button onclick="handle1sub('Rice')">-</button>
+        <input id="Rice" disabled placeholder="ADD"></input>
+        <button onclick="handle1add('Rice')">+</button>
+      <hr>
+
+      <h1><b>Biryani</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 350</span></h1>
+      <input type="radio" name="test" id="">
+      <label for="dish1">chicken Biryani</label>
+  
+      <input type="radio" name="test" id="">
+      <label for="dish1"> Mutton Biryani</label>
+      <br>
+      <button onclick="handle1sub('Biryani')">-</button>
+        <input id="Biryani" disabled placeholder="ADD"></input>
+        <button onclick="handle1add('Biryani')">+</button>
+      <hr>
+      </div>
+
+      <!------------------------- Desert ---------------------------->
+
+      <script>
+      var gulabjamun=0
+      var dahiwada=0
+      var puranpoli=0
+      var icecream=0
+      function handle2add(val){
+        switch(val){
+          case "gulabjamun":  gulabjamun++;
+        document.getElementById("gulabjamun").value=gulabjamun;
+        break;
+
+        case "dahiwada":  dahiwada++;
+        document.getElementById("dahiwada").value=dahiwada;
+        break;
+
+        case "puranpoli":  puranpoli++;
+        document.getElementById("puranpoli").value=puranpoli;
+        break;
+
+        case "icecream":  icecream++;
+        document.getElementById("icecream").value=icecream;
+        break;
+        }
+
+      }
+
+      function handle2sub(val){
+    switch(val){
+
+    case "gulabjamun":  if( gulabjamun>0){
+      gulabjamun--;
+    document.getElementById("gulabjamun").value=gulabjamun;
+    }
+    break;
+    
+    case "dahiwada":  if(dahiwada>0){
+      dahiwada--;
+    document.getElementById("dahiwada").value=dahiwada; 
+    }
+    break;
+
+    case "puranpoli":  if(puranpoli>0){
+      puranpoli--;
+    document.getElementById("puranpoli").value=puranpoli; 
+    }
+    break;
+
+    case "icecream":  if(icecream>0){
+      icecream--;
+    document.getElementById("icecream").value=icecream; 
+    }
+    break;
+
+     }
+    }
+      </script>
+
+    <div id="Deserts" class="w3-container menu w3-padding-32 w3-white">
+      <h1><b>Gulabjamun</b> <span class="w3-tag w3-grey w3-round">Popular</span> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 40</span></h1>
+       <button onclick="handle2sub('gulabjamun')">-</button>
+        <input id="gulabjamun" disabled></input>
+        <button onclick="handle2add('gulabjamun')">+</button>
+      <p class="w3-text-grey">2 piece</p>
+      <hr>
+   
+      <h1><b>Dahiwada</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 40</span></h1>
+       <button onclick="handle2sub('dahiwada')">-</button>
+        <input id="dahiwada" disabled></input>
+        <button onclick="handle2add('dahiwada')">+</button>
+      <p class="w3-text-grey">2 piece</p>
+      <hr>
+      
+      <h1><b>Puran Poli</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 50</span></h1>
+      <button onclick="handle2sub('puranpoli')">-</button>
+        <input id="puranpoli" disabled></input>
+        <button onclick="handle2add('puranpoli')">+</button>
+      <p class="w3-text-grey">1 piece</p>
+      <hr>
+
+      <h1><b>Ice-Cream</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 50</span></h1>
+      <input type="radio" name="test" id="">
+    <label for="dish1"> Chocolate</label>
+
+    <input type="radio" name="test" id="">
+    <label for="dish1">Vanilla</label>
+    <input type="radio" name="test" id="">
+    <label for="dish1"> Strawberry</label><br>
+      <button onclick="handle2sub('icecream')">-</button>
+        <input id="icecream" disabled></input>
+        <button onclick="handle2add('icecream')">+</button>
+      
+    </div>
+
+     <!------------------------- Starters ---------------------------->
+    <script>
+      var pavbhaji=0
+      var soup=0
+      var pakoda=0
+      var chaat=0
+      function handle0add(val){
+        switch(val){
+          case "pavbhaji":  pavbhaji++;
+        document.getElementById("pavbhaji").value=pavbhaji;
+        break;
+
+        case "soup":  soup++;
+        document.getElementById("soup").value=soup;
+        break;
+
+        case "pakoda":  pakoda++;
+        document.getElementById("pakoda").value=pakoda;
+        break;
+
+        case "chaat":  chaat++;
+        document.getElementById("chaat").value=chaat;
+        break;
+        }
+       
+      }
+      function handle0sub(val){
+    
+  
+          switch(val){
+          case "pavbhaji":  if( pavbhaji>0){
+            pavbhaji--;
+        document.getElementById("pavbhaji").value=pavbhaji;
+          }
+           
+        break;
+
+        case "soup": 
+        if( soup>0){
+            soup--;
+            document.getElementById("soup").value=soup;
+          } 
+        
+        break;
+
+        case "pakoda": 
+        if( pakoda>0){
+            pakoda--;
+            document.getElementById("pakoda").value=pakoda;
+          } 
+        break;
+       
+        case "chaat": 
+        if( chaat>0){
+          chaat--;
+            document.getElementById("chaat").value=chaat;
+          } 
+        break;
+       
+        }
+  
+        
+        
+      }
+      
+    </script>
+    <div id="Starter" class="w3-container menu w3-padding-32 w3-white">
+        <h1><b>Pav Bhaji</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 80</span></h1>
+        <button onclick="handle0sub('pavbhaji')">-</button>
+        <input id="pavbhaji" disabled></input>
+        <button onclick="handle0add('pavbhaji')">+</button>
+      <p class="w3-text-grey"> with extra pav  </p>
+      <hr>
+
+      <h1><b>Today's Soup</b> <span class="w3-tag w3-grey w3-round">Seasonal</span><span class="w3-right w3-tag w3-dark-grey w3-round">Rs 100</span></h1>
+      <button onclick="handle0sub('soup')">-</button>
+      <input id="soup" disabled></input>
+      <button onclick="handle0add('soup')">+</button>
+      <p class="w3-text-grey">Ask the waiter</p>
+      <hr>
+   
+      <h1><b> Crispy Pakoda</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 100</span></h1>
+      <button onclick="handle0sub('pakoda')">-</button>
+      <input id="pakoda" disabled></input>
+      <button onclick="handle0add('pakoda')">+</button>
+      <p class="w3-text-grey"> with tomato sauce, green Sauce </p>
+      <hr>
+      
+      <h1><b>Chaat</b> <span class="w3-right w3-tag w3-dark-grey w3-round">Rs 70</span></h1>
+      <button onclick="handle0sub('chaat')">-</button>
+      <input id="chaat" disabled></input>
+      <button onclick="handle0add('chaat')">+</button>
+      <p class="w3-text-grey">ty. Samosa, cholle, Allu, Papdi</p>
+      <hr>
+      
+      
+    </div><br>
+
+  </div>
+</div>
+
+<!-- About Container -->
+<div class="w3-container w3-padding-64 w3-red w3-grayscale w3-xlarge" id="about">
+  <div class="w3-content">
+    <h1 class="w3-center w3-jumbo" style="margin-bottom:64px">About</h1>
+    <p>The Maharashtrian Food was established in Nagpur,  by <b> Mr. Roronoa Zoro,</b><img src="./Sanji.jpeg" style="width:150px; border-style:solid; border-color: black;" class="w3-circle w3-right" alt="Chef"></p>
+    <br>
+    <br>
+    <div style="text-align-last: right;"><p><strong>The Chef  :</strong> Mr. Sanji   </p>
+    </div>
+    <p>We are proud of our interiors.</p>
+    <img src="https://thearchitectsdiary.com/wp-content/uploads/2020/04/design-cloud-7.jpeg" style="width:100%; height: 350px;" class="w3-margin-top w3-margin-bottom" alt="Restaurant">
+    <h1><b>Opening Hours</b></h1>
+    
+    <div class="w3-row">
+      <div class="w3-col s6">
+        <p>Mon & Tue CLOSED</p>
+        <p>Wednesday 10.00 am- 11.00 pm</p>
+        <p>Thursday 10:00 am- 11:00 pm</p>
+      </div>
+      <div class="w3-col s6">
+        <p>Friday 10:00 am- 11:00 pm</p>
+        <p>Saturday 10:00 am- 11:30 pm</p>
+        <p>Sunday  8:00 am- 11:30 pm</p>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Image of location/map -->
+<img src="location.jpg" class="w3-image w3-greyscale" style="width:100vw ;height:50%" ; id="myMap">
+
+<!-- Contact jav -->
+<script>
+  function handlebook(){
+    var Starter1=``
+    var Starter2=``
+    var Starter3=``
+    var Starter4=``
+
+    if(pavbhaji){
+     Starter1=`\n${pavbhaji} x  Pav bhaji = Rs. ${pavbhaji*80}`
+    }
+    if(soup){
+     Starter2=`\n${soup} x Soup = Rs. ${soup*100}`
+    } 
+    if(pakoda){
+     Starter3=`\n${pakoda} x Crispy Pakoda = Rs. ${pakoda*100}`
+    } 
+    if(chaat){
+     Starter4=`\n${chaat} x Chaat = Rs. ${chaat*70}`
+    } 
+
+    var maincourse1=``
+    var maincourse2=``
+    var maincourse3=``
+    var maincourse4=``
+    var maincourse5=``
+    var maincourse6=``
+    
+    if(roti){
+      maincourse1=`\n${roti} x Roti = Rs. ${roti*20}`
+    } 
+    if(Dal){
+      maincourse2=`\n${Dal} x Dal = Rs. ${Dal*150}`
+    } 
+    if(veg){
+      maincourse3=`\n${veg} x Veg = Rs. ${veg*350}`
+    } 
+    if(Nonveg){
+      maincourse4=`\n${Nonveg} x Non-Veg = Rs. ${Nonveg*400}`
+    } 
+    if(Rice){
+      maincourse5=`\n${Rice} x Rice = Rs. ${Rice*200}`
+    } 
+    if(Biryani){
+      maincourse6=`\n${Biryani} x Biryani = Rs. ${Biryani*350}`
+    } 
+
+    var Desert1=``
+    var Desert2=``
+    var Desert3=``
+    var Desert4=``
+
+    if(gulabjamun){
+        Desert1=`\n${gulabjamun} x Gulabjamun = Rs. ${gulabjamun*40}`
+    }
+    if(dahiwada){
+        Desert2=`\n${dahiwada} x Dahiwada = Rs. ${dahiwada*40}`
+    }
+    if(puranpoli){
+        Desert3=`\n${puranpoli} x PuranPoli = Rs. ${puranpoli*50}`
+    }
+    if(icecream){
+        Desert4=`\n${icecream} x IceCream = Rs. ${icecream*50}`
+    }
+    
+
+    alert(document.getElementById('bookname').value 
+    + " Your  " 
+    +  document.getElementById('seats').value + " seats is Reserved.\n" 
+    + "\nFor STARTERS :"
+    +  Starter1 
+    +  Starter2
+    +  Starter3
+    +  Starter4  
+    + "\n\nFor MAIN-COURSE :"
+    +  maincourse1
+    +  maincourse2
+    +  maincourse3
+    +  maincourse4
+    +  maincourse5
+    +  maincourse6
+    + " \n\nFor DESERT :"
+    +   Desert1
+    +   Desert2
+    +   Desert3
+    +   Desert4)  
+    + __________________________________________________
+    +  TOTAL  
+
+  }
+  
+</script>
+
+
+<div class="w3-container w3-padding-64 w3-blue-grey w3-grayscale-min w3-xlarge">
+  <div class="w3-content">
+    <h1 class="w3-center w3-jumbo" style="margin-bottom:64px">Contact info</h1>
+    <p>Find us at some address at some place or call us at +91 8000 7960</p>
+    <p><span class="w3-tag">Yoo!</span> We offer full-service catering for any event, large or small. We understand your needs and we will cater the food to satisfy the biggerst criteria of them all, both look and taste.</p>
+    <p class="w3-xxlarge"><strong>Reserve</strong> a table, ask for today's special or just send us a message:</p>
+    <form onsubmit="handlebook()">
+      <p><input class="w3-input w3-padding-16 w3-border" id="bookname" type="text" placeholder="Name" required name="Name"></p>
+      <p><input class="w3-input w3-padding-16 w3-border"  id="seats" type="number" placeholder="How many people" required name="People"></p>
+      <p><input class="w3-input w3-padding-16 w3-border" type="datetime-local" placeholder="Date and time" required name="date" value="2024-04-05 T 21:00"></p>
+      <p><input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Message \ Special requirements" required name="Message"></p>
+      <p><button class="w3-button w3-light-grey w3-block" type="submit">SEND MESSAGE</button></p>
+    </form>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-center w3-black w3-padding-48 w3-xxlarge">
+  <p>Powered by<a title="CSS" target="_blank" class="w3-hover-text-green"> us</a></p>
+</footer>
+
+<script>
+// Tabbed Menu
+function openMenu(evt, menuName) {
+  var i, x, tablinks;
+  x = document.getElementsByClassName("menu");
+  for (i = 0; i < x.length; i++) {
+     x[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablink");
+  for (i = 0; i < x.length; i++) {
+     tablinks[i].className = tablinks[i].className.replace(" e-red", "");
+  }
+  document.getElementById(menuName).style.display = "block";
+  evt.currentTarget.firstElementChild.className += " w3-red";
+}
+document.getElementById("myLink").click();
+</script>
+
+</body>
+</html>
